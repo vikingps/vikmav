@@ -1,0 +1,27 @@
+[package]
+name = "vikmav"
+version = "0.1.0"
+edition = "2024"
+description = "Embeddable cost-based planning for read-only external APIs"
+license = "Apache-2.0"
+readme = "README.md"
+exclude = ["bench/results/**"]
+
+[dependencies]
+async-trait = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+futures = "0.3"
+httpdate = "1"
+pep440_rs = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+serde = { version = "1", features = ["derive","rc"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+thiserror = "2"
+tokio = { version = "1", features = ["sync","time","rt","macros"] }
+
+[dev-dependencies]
+proptest = "1"
+
+[[example]]
+name = "validation_driver"
+path = "bench/driver.rs"
